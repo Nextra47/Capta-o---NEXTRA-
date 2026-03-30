@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captação — NEXTRA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#0a0a0f;
+  --surface:#12121a;
+  --surface2:#1a1a26;
+  --border:#1e1e2e;
+  --red:#e02020;
+  --red2:#ff3333;
+  --blue:#1a6fff;
+  --blue2:#4d9fff;
+  --white:#f0f0f0;
+  --muted:#888;
+  --muted2:#555;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ── ONDAS DE FUNDO ── */
+/* Gerenciadas via canvas JS */
+
+/* ── LAYOUT ── */
+.page{
+  position:relative;
+  z-index:1;
+  max-width:680px;
+  margin:0 auto;
+  padding:0 20px 80px;
+}
+
+/* ── HEADER ── */
+.header{
+  padding:40px 0 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--red),var(--blue));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;color:#fff;
+  flex-shrink:0;
+}
+
+.logo-text{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#fff;
+}
+
+.logo-sub{
+  font-size:9px;
+  color:var(--muted2);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:1px;
+}
+
+/* ── HERO ── */
+.hero{
+  padding:52px 0 40px;
+}
+
+.hero-tag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+
+.hero-title{
+  font-size:clamp(32px,7vw,54px);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-1px;
+  margin-bottom:6px;
+}
+
+.hero-title .red{color:var(--red2);}
+.hero-title .blue{color:var(--blue2);}
+
+.hero-sub{
+  font-size:14px;
+  color:var(--muted);
+  font-weight:400;
+  line-height:1.7;
+  max-width:480px;
+  margin-top:16px;
+}
+
+/* ── PROGRESS ── */
+.progress{
+  margin-bottom:36px;
+}
+
+.progress-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted2);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.bar{
+  height:2px;
+  background:var(--border);
+  border-radius:2px;
+  overflow:hidden;
+}
+
+.bar-fill{
+  height:2px;
+  background:linear-gradient(90deg,var(--red),var(--blue));
+  border-radius:2px;
+  transition:width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── CARD ── */
+.card{
+  background: transparent;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:36px 32px;
+  animation:fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.step{display:none;}
+.step.active{display:block;}
+
+/* ── STEP HEADER ── */
+.step-num{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted2);
+  margin-bottom:8px;
+}
+
+.step-title{
+  font-size:clamp(22px,4vw,30px);
+  font-weight:800;
+  letter-spacing:-0.5px;
+  margin-bottom:6px;
+  line-height:1.1;
+}
+
+.step-sub{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:400;
+  line-height:1.6;
+  margin-bottom:32px;
+}
+
+.sep{height:1px;background:var(--border);margin:24px 0;}
+
+/* ── FIELDS ── */
+.field{margin-bottom:24px;}
+
+.field-label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.req{color:var(--red2);}
+
+input[type="text"],
+input[type="tel"],
+select,
+textarea{
+  width:100%;
+  background: rgba(10,10,15,0.85);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:400;
+  padding:13px 16px;
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(26,111,255,0.12);
+}
+
+input::placeholder,textarea::placeholder{color:var(--muted2);font-weight:400;}
+
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:36px;
+  cursor:pointer;
+}
+
+select option{background:#12121a;}
+textarea{resize:none;height:72px;line-height:1.6;}
+
+.err-msg{font-size:11px;color:var(--red2);margin-top:6px;display:none;}
+.err-msg.show{display:block;}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opts.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  background: rgba(10,10,15,0.85);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:border-color 0.2s,background 0.2s;
+  user-select:none;
+}
+
+.opt:hover{border-color:#2e2e44; background: #111118;}
+
+.opt.selected{
+  border-color:var(--blue);
+  background: #0a0e1a;
+}
+
+.opt-dot{
+  width:16px;height:16px;
+  border:1.5px solid var(--muted2);
+  border-radius:50%;
+  flex-shrink:0;
+  margin-top:2px;
+  transition:all 0.15s;
+  position:relative;
+}
+
+.opt.selected .opt-dot{
+  border-color:var(--blue2);
+  background:var(--blue);
+}
+
+.opt.selected .opt-dot::after{
+  content:'';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:6px;height:6px;
+  background:#fff;
+  border-radius:50%;
+}
+
+.opt-label{font-size:13px;font-weight:500;color:var(--white);line-height:1.3;}
+.opt-desc{font-size:11px;color:var(--muted);margin-top:3px;font-weight:400;}
+
+/* ── INVEST BOX ── */
+.invest-box{
+  background: #0d0d0d;
+  border:1px solid rgba(26,111,255,0.25);
+  border-radius:10px;
+  padding:20px 22px;
+  margin-bottom:28px;
+}
+
+.invest-tag{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--blue2);
+  margin-bottom:8px;
+}
+
+.invest-value{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:#fff;
+  margin-bottom:8px;
+}
+
+.invest-value span{color:var(--red2);}
+
+.invest-text{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* ── NAV ── */
+.nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:32px;
+}
+
+.btn-back{
+  background:none;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-family:'Inter',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:13px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;
+  flex-shrink:0;
+}
+
+.btn-back:hover{border-color:#333;color:#fff;}
+
+.btn-next{
+  flex:1;
+  background:linear-gradient(90deg,var(--red),var(--blue));
+  color:#fff;
+  border:none;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:15px 24px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:opacity 0.2s,transform 0.1s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-next::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent);
+  pointer-events:none;
+}
+
+.btn-next:hover{opacity:0.9;}
+.btn-next:active{transform:scale(0.99);}
+
+/* ── SUCCESS ── */
+.success{display:none;animation:fadeUp 0.4s ease both;}
+.success.show{display:block;}
+
+.success-card{
+  background: transparent;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:48px 32px;
+  text-align:center;
+  margin-top:24px;
+}
+
+.success-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--red),var(--blue));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  margin:0 auto 24px;
+}
+
+.success-title{
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+  line-height:1;
+}
+
+.success-title .red{color:var(--red2);}
+.success-title .blue{color:var(--blue2);}
+
+.success-sub{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  max-width:360px;
+  margin:0 auto 32px;
+}
+
+.steps-list{
+  text-align:left;
+  border-top:1px solid var(--border);
+}
+
+.s-item{
+  display:flex;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+}
+
+.s-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--blue));
+  flex-shrink:0;
+}
+
+.s-text{font-size:13px;color:var(--muted);font-weight:400;}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:var(--muted2);
+  margin-top:24px;
+  letter-spacing:0.5px;
+}
+
+@media(max-width:480px){
+  .card{padding:24px 20px;}
+  .opts.grid2{grid-template-columns:1fr;}
+}
+
+/* ── PROVA SOCIAL ── */
+.social-strip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(39,174,96,0.10);
+  border:1px solid rgba(39,174,96,0.30);
+  border-radius:20px;padding:5px 12px;
+  margin-bottom:14px;
+}
+.social-dot{width:7px;height:7px;background:#27ae60;border-radius:50%;flex-shrink:0;}
+.social-strip-text{font-size:11px;color:#27ae60;font-weight:600;}
+
+/* ── TESTEMUNHO ── */
+.testimonial-card{
+  background:rgba(13,26,13,0.8);
+  border:1px solid rgba(39,174,96,0.25);
+  border-radius:10px;padding:12px 14px;
+  margin:14px 0;position:relative;
+}
+.testimonial-badge{
+  position:absolute;top:-8px;right:12px;
+  background:#27ae60;color:#000;
+  font-size:9px;font-weight:800;
+  letter-spacing:1px;padding:2px 8px;
+  border-radius:20px;text-transform:uppercase;
+}
+.testimonial-quote{
+  font-size:12px;color:#ccc;line-height:1.5;
+  font-style:italic;margin-bottom:8px;
+}
+.testimonial-quote .highlight{color:#27ae60;font-weight:600;}
+.testimonial-author{font-size:10px;color:var(--muted2);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+
+/* ── URGÊNCIA ── */
+.urgency-strip{
+  background:rgba(230,32,32,0.08);
+  border:1px solid rgba(230,32,32,0.20);
+  border-radius:8px;padding:8px 12px;
+  font-size:12px;color:#ff6666;
+  text-align:center;margin-bottom:0;
+}
+.urgency-strip strong{color:#ff3333;}
+
+/* ── OPT min-height mobile ── */
+.opt{min-height:48px;}
+</style>
+</head>
+<body>
+
+<!-- CANVAS ONDAS -->
+<canvas id="waveCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+
+<script>
+(function(){
+  const canvas = document.getElementById('waveCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const waves = [
+    { y: 0.10, amp: 120, freq: 0.0018, speed:  0.00015, phase: 0.0, r:200, g:10, b:10  },
+    { y: 0.28, amp: 100, freq: 0.0015, speed:  0.00012, phase: 2.1, r:10,  g:40, b:220 },
+    { y: 0.48, amp: 130, freq: 0.0020, speed:  0.00018, phase: 4.3, r:180, g:8,  b:8   },
+    { y: 0.68, amp: 110, freq: 0.0016, speed:  0.00013, phase: 1.5, r:10,  g:50, b:220 },
+    { y: 0.30, amp: 115, freq: 0.0017, speed: -0.00014, phase: 1.0, r:190, g:10, b:10  },
+    { y: 0.75, amp: 105, freq: 0.0019, speed: -0.00011, phase: 3.5, r:10,  g:35, b:210 },
+  ];
+
+  function getY(w, x, t){
+    return canvas.height * w.y
+      + Math.sin(x * w.freq + t * w.speed * 1000 + w.phase) * w.amp
+      + Math.sin(x * w.freq * 1.7 + t * w.speed * 800 + w.phase + 1) * w.amp * 0.3;
+  }
+
+  function drawBand(w, t){
+    const W = canvas.width;
+    ctx.beginPath();
+    for(let x = 0; x <= W; x += 2){
+      const y = getY(w, x, t);
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = `rgb(${w.r},${w.g},${w.b})`;
+    ctx.lineWidth = 1.2;
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+  }
+
+  let last = null;
+  let elapsed = 0;
+
+  function loop(ts){
+    if(!last) last = ts;
+    elapsed += (ts - last) * 0.001;
+    last = ts;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    waves.forEach(w => drawBand(w, elapsed));
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="logo-text">NEXTRA</div>
+      <div class="logo-sub">Sua marca no próximo nível</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="social-strip">
+      <div class="social-dot"></div>
+      <div class="social-strip-text">+12 clínicas com agenda cheia este mês</div>
+    </div>
+    <div class="hero-title">
+      Sua clínica<br>
+      LOTANDO DE<br>
+      <span class="red">PACI</span><span class="blue">ENTES.</span>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-badge">resultado real</div>
+      <div class="testimonial-quote">"<span class="highlight">Não temos mais horário nem pra avaliação</span> — tivemos que pausar os anúncios."</div>
+      <div class="testimonial-author">Dra. Nicole Mendes · Odontologia</div>
+    </div>
+    <div class="urgency-strip"><strong>3 vagas disponíveis</strong> para análise gratuita esta semana</div>
+    <div class="hero-sub">
+      Preencha as informações abaixo e receba uma estratégia personalizada para atrair mais pacientes todo mês — sem depender de indicação.
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress" id="progressBar">
+    <div class="progress-meta">
+      <span id="stepLabel">ETAPA 01 — CONTATO</span>
+      <span id="pctLabel">0%</span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+      <div class="step-num">01 — Contato</div>
+      <div class="step-title">Comece agora — é gratuito</div>
+      <div class="step-sub">Sem compromisso. A NEXTRA vai entrar em contato pelo WhatsApp com uma análise personalizada para a sua clínica.</div>
+
+      <div class="field">
+        <div class="field-label">Seu nome <span class="req">*</span></div>
+        <input type="text" id="nome" placeholder="Ex: Dr. João Mendes">
+        <div class="err-msg" id="e-nome">Informe seu nome</div>
+      </div>
+      <div class="field">
+        <div class="field-label">WhatsApp <span class="req">*</span></div>
+        <input type="tel" id="whats" placeholder="(00) 00000-0000">
+        <div class="err-msg" id="e-whats">Informe seu WhatsApp (mínimo 10 dígitos)</div>
+      </div>
+
+      <div class="nav">
+        <button class="btn-next" onclick="next(2)">Quero minha análise gratuita →</button>
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--muted2);margin-top:10px;">Leva menos de 3 minutos · Sem compromisso</div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+      <div class="step-num">02 — Diagnóstico</div>
+      <div class="step-title">Sobre a sua clínica</div>
+      <div class="step-sub">Precisamos entender onde você está pra saber aonde te levar.</div>
+
+      <div class="field">
+        <div class="field-label">Nome da clínica / consultório <span class="req">*</span></div>
+        <input type="text" id="clinica" placeholder="Ex: Clínica Vida Plena">
+        <div class="err-msg" id="e-clinica">Informe o nome da clínica</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Especialidade <span class="req">*</span></div>
+        <select id="especialidade">
+          <option value="">Selecione...</option>
+          <option>Odontologia</option>
+          <option>Estética / Dermatologia</option>
+          <option>Fisioterapia</option>
+          <option>Psicologia / Psiquiatria</option>
+          <option>Nutrição</option>
+          <option>Medicina geral</option>
+          <option>Outra especialidade</option>
+        </select>
+        <div class="err-msg" id="e-esp">Selecione a especialidade</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Cidade / Estado <span class="req">*</span></div>
+        <input type="text" id="cidade" placeholder="Ex: São Paulo – SP">
+        <div class="err-msg" id="e-cidade">Informe sua cidade</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Pacientes novos por mês hoje</div>
+        <div class="opts" id="pacientes">
+          <div class="opt" onclick="pick(this,'pacientes')"><div class="opt-dot"></div><div><div class="opt-label">Menos de 5</div><div class="opt-desc">Muito abaixo do esperado</div></div></div>
+          <div class="opt" onclick="pick(this,'pacientes')"><div class="opt-dot"></div><div><div class="opt-label">5 a 15</div><div class="opt-desc">Quero crescer mais</div></div></div>
+          <div class="opt" onclick="pick(this,'pacientes')"><div class="opt-dot"></div><div><div class="opt-label">15 a 30</div><div class="opt-desc">Razoável, quero escalar</div></div></div>
+          <div class="opt" onclick="pick(this,'pacientes')"><div class="opt-dot"></div><div><div class="opt-label">Mais de 30</div><div class="opt-desc">Cheio — quero otimizar</div></div></div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Já investiu em tráfego pago?</div>
+        <div class="opts" id="trafego">
+          <div class="opt" onclick="pick(this,'trafego')"><div class="opt-dot"></div><div class="opt-label">Nunca rodei</div></div>
+          <div class="opt" onclick="pick(this,'trafego')"><div class="opt-dot"></div><div class="opt-label">Tentei, não funcionou</div></div>
+          <div class="opt" onclick="pick(this,'trafego')"><div class="opt-dot"></div><div class="opt-label">Rodei com bons resultados</div></div>
+          <div class="opt" onclick="pick(this,'trafego')"><div class="opt-dot"></div><div class="opt-label">Ainda estou rodando</div></div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Como seus pacientes te encontram hoje</div>
+        <div class="opts grid2" id="origem">
+          <div class="opt" onclick="tog(this,'origem')"><div class="opt-dot"></div><div class="opt-label">Indicação</div></div>
+          <div class="opt" onclick="tog(this,'origem')"><div class="opt-dot"></div><div class="opt-label">Instagram / Facebook</div></div>
+          <div class="opt" onclick="tog(this,'origem')"><div class="opt-dot"></div><div class="opt-label">Google</div></div>
+          <div class="opt" onclick="tog(this,'origem')"><div class="opt-dot"></div><div class="opt-label">Localização física</div></div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn-back" onclick="next(1)">← Voltar</button>
+        <button class="btn-next" onclick="next(3)">Próxima etapa →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step3">
+      <div class="step-num">03 — Qualificação</div>
+      <div class="step-title">Sobre o investimento</div>
+      <div class="step-sub">Última etapa. Essas informações são essenciais para entendermos se conseguimos te atender da forma certa.</div>
+
+      <div class="invest-box">
+        <div class="invest-tag">Transparência total</div>
+        <div class="invest-value"><span>R$ 1.500</span> / mês</div>
+        <div class="invest-text">Esse é o investimento mínimo para trabalhar com a NEXTRA. Inclui estratégia, gestão completa dos anúncios e acompanhamento de resultado. Seja honesto — isso nos ajuda a montar a solução certa pra você.</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Faturamento médio mensal da clínica <span class="req">*</span></div>
+        <div class="opts" id="faturamento">
+          <div class="opt" onclick="pick(this,'faturamento')"><div class="opt-dot"></div><div><div class="opt-label">Abaixo de R$ 10.000</div><div class="opt-desc">Em fase de crescimento</div></div></div>
+          <div class="opt" onclick="pick(this,'faturamento')"><div class="opt-dot"></div><div><div class="opt-label">R$ 10.000 a R$ 30.000</div><div class="opt-desc">Estruturado, buscando escalar</div></div></div>
+          <div class="opt" onclick="pick(this,'faturamento')"><div class="opt-dot"></div><div><div class="opt-label">R$ 30.000 a R$ 80.000</div><div class="opt-desc">Crescendo, quero acelerar</div></div></div>
+          <div class="opt" onclick="pick(this,'faturamento')"><div class="opt-dot"></div><div><div class="opt-label">Acima de R$ 80.000</div><div class="opt-desc">Consolidado — foco em ROI</div></div></div>
+        </div>
+        <div class="err-msg" id="e-fat">Selecione uma opção</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Consegue investir R$ 1.500/mês na NEXTRA? <span class="req">*</span></div>
+        <div class="opts" id="investe">
+          <div class="opt" onclick="pick(this,'investe')"><div class="opt-dot"></div><div><div class="opt-label">Sim, consigo investir agora</div><div class="opt-desc">Quero começar logo</div></div></div>
+          <div class="opt" onclick="pick(this,'investe')"><div class="opt-dot"></div><div><div class="opt-label">Precisaria de mais detalhes</div><div class="opt-desc">Quero entender o retorno antes</div></div></div>
+          <div class="opt" onclick="pick(this,'investe')"><div class="opt-dot"></div><div><div class="opt-label">Não agora, mas em breve</div><div class="opt-desc">Planejo investir nos próximos meses</div></div></div>
+        </div>
+        <div class="err-msg" id="e-inv">Selecione uma opção</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Qual é sua meta principal? <span class="req">*</span></div>
+        <div class="opts" id="meta">
+          <div class="opt" onclick="pick(this,'meta')"><div class="opt-dot"></div><div class="opt-label">Lotar minha agenda de consultas</div></div>
+          <div class="opt" onclick="pick(this,'meta')"><div class="opt-dot"></div><div class="opt-label">Aumentar o faturamento mensal</div></div>
+          <div class="opt" onclick="pick(this,'meta')"><div class="opt-dot"></div><div class="opt-label">Me tornar referência na minha cidade</div></div>
+          <div class="opt" onclick="pick(this,'meta')"><div class="opt-dot"></div><div class="opt-label">Parar de depender de indicação</div></div>
+        </div>
+        <div class="err-msg" id="e-meta">Selecione uma opção</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Em quanto tempo espera ver resultado?</div>
+        <div class="opts grid2" id="prazo">
+          <div class="opt" onclick="pick(this,'prazo')"><div class="opt-dot"></div><div><div class="opt-label">Imediato</div><div class="opt-desc">Preciso agora</div></div></div>
+          <div class="opt" onclick="pick(this,'prazo')"><div class="opt-dot"></div><div><div class="opt-label">1 mês</div><div class="opt-desc">Rápido</div></div></div>
+          <div class="opt" onclick="pick(this,'prazo')"><div class="opt-dot"></div><div><div class="opt-label">2–3 meses</div><div class="opt-desc">Consistente</div></div></div>
+          <div class="opt" onclick="pick(this,'prazo')"><div class="opt-dot"></div><div><div class="opt-label">Longo prazo</div><div class="opt-desc">Construção sólida</div></div></div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <div class="field-label">Tem algo importante que a NEXTRA precisa saber?</div>
+        <textarea id="obs" placeholder="Opcional — desafios, contexto, dúvidas..."></textarea>
+      </div>
+
+      <div class="nav">
+        <button class="btn-back" onclick="next(2)">← Voltar</button>
+        <button class="btn-next" onclick="submit()">Enviar briefing ✦</button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- SUCCESS -->
+  <div class="success" id="success">
+    <div class="success-card">
+      <div class="success-icon">✦</div>
+      <div class="success-title"><span class="red">Briefing</span><br><span class="blue">enviado.</span></div>
+      <div class="success-sub">A NEXTRA recebeu todas as informações e vai entrar em contato pelo WhatsApp em até 24h com uma análise personalizada.</div>
+      <div class="steps-list">
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Analisamos seu perfil e situação atual</div></div>
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Entramos em contato pelo WhatsApp</div></div>
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Apresentamos uma estratégia personalizada</div></div>
+        <div class="s-item"><div class="s-dot"></div><div class="s-text">Você decide se quer começar</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer" id="footer">© 2026 Nextra. Todos os direitos reservados.</div>
+
+</div><!-- /page -->
+
+<script>
+const LABELS=['ETAPA 01 — CONTATO','ETAPA 02 — DIAGNÓSTICO','ETAPA 03 — QUALIFICAÇÃO'];
+let cur=1;
+const store={};
+
+function updateBar(){
+  const pct=Math.round(((cur-1)/3)*100);
+  document.getElementById('barFill').style.width=pct+'%';
+  document.getElementById('stepLabel').textContent=LABELS[cur-1];
+  document.getElementById('pctLabel').textContent=pct+'%';
+}
+
+function next(n){
+  if(n>cur&&!validate(cur))return;
+  document.getElementById('step'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('step'+cur).classList.add('active');
+  updateBar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(el,g){
+  document.querySelectorAll('#'+g+' .opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  store[g]=el.querySelector('.opt-label').textContent.trim();
+}
+
+function tog(el,g){
+  el.classList.toggle('selected');
+  store[g]=[...document.querySelectorAll('#'+g+' .opt.selected')].map(o=>o.querySelector('.opt-label').textContent.trim()).join(', ');
+}
+
+function v(id){return(document.getElementById(id)?.value||'').trim();}
+function showE(id,s){const e=document.getElementById('e-'+id);if(e)e.classList.toggle('show',s);}
+
+function validate(s){
+  let ok=true;
+  if(s===1){
+    ['nome'].forEach(f=>{const bad=!v(f);showE(f,bad);if(bad)ok=false;});
+    // WhatsApp: não-vazio + mínimo 10 dígitos
+    const wVal=v('whats');
+    const wDigits=wVal.replace(/\D/g,'');
+    const wBad=!wVal||wDigits.length<10;
+    showE('whats',wBad);if(wBad)ok=false;
+  }
+  if(s===2){
+    ['clinica','cidade'].forEach(f=>{const bad=!v(f);showE(f,bad);if(bad)ok=false;});
+    const esp=!document.getElementById('especialidade').value;showE('esp',esp);if(esp)ok=false;
+  }
+  if(s===3){
+    if(!store['faturamento']){showE('fat',true);ok=false;}else showE('fat',false);
+    if(!store['investe']){showE('inv',true);ok=false;}else showE('inv',false);
+    if(!store['meta']){showE('meta',true);ok=false;}else showE('meta',false);
+  }
+  return ok;
+}
+
+function submit(){
+  if(!validate(3))return;
+  store.nome=v('nome');
+  store.whats=v('whats');
+  store.clinica=v('clinica');
+  store.especialidade=document.getElementById('especialidade').value;
+  store.cidade=v('cidade');
+  store.obs=v('obs');
+
+  const btn=document.querySelector('#step3 .btn-next');
+  btn.disabled=true;
+  btn.textContent='Enviando...';
+
+  fetch('https://formspree.io/f/xzdkenvd',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      Nome: store.nome,
+      WhatsApp: store.whats,
+      Clinica: store.clinica,
+      Especialidade: store.especialidade,
+      Cidade: store.cidade,
+      Pacientes_mes: store.pacientes||'—',
+      Trafego_pago: store.trafego||'—',
+      Como_encontram: store.origem||'—',
+      Faturamento: store.faturamento,
+      Investe_1500: store.investe,
+      Meta: store.meta,
+      Prazo: store.prazo||'—',
+      Observacoes: store.obs||'—'
+    })
+  })
+  .then(function(r){return r.json();})
+  .then(function(){
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('progressBar').style.display='none';
+    document.querySelector('.card').style.display='none';
+    document.querySelector('.hero').style.display='none';
+    document.getElementById('success').classList.add('show');
+  })
+  .catch(function(){
+    btn.disabled=false;
+    btn.textContent='Enviar briefing ✦';
+    alert('Erro ao enviar. Verifique sua conexão e tente novamente.');
+  });
+}
+
+updateBar();
+</script>
+</body>
+</html>
